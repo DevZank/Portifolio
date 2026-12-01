@@ -1,0 +1,79 @@
+.header {
+    background: none;
+    height: 6vw;
+    padding: 5px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .header__buttons {
+        display: flex;
+        flex-direction: row;
+        gap: 40px;
+
+        .header__button {
+            background: none;
+            border: none;
+
+            color: #ffffff31;
+            font-weight: 300;
+            font-size: 1.7rem;
+        }
+
+        .header__selected-button {
+            color: #fff;
+            font-weight: 300;
+            letter-spacing: 1px;
+            font-size: 1.9rem;
+            transition: all 0.3s ease-in-out;
+
+            &:hover{
+                filter: invert(0.5);
+                scale: 0.8;
+                cursor: pointer;
+            }
+        }
+    }
+
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 50px;
+
+        .header__nav-buttons{
+            display: flex;
+            gap: 20px;
+
+            .header__nav-button{
+                background: none;
+                border: none;
+                width: 40px;
+                height: 40px;
+                overflow: hidden;
+                border-radius: 50%;
+
+                img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    filter: invert(1);
+                    transition: all 0.3s ease-in-out;
+
+                    &:hover{
+                        filter: invert(0.5);
+                        scale: 0.8;
+                        cursor: pointer;
+                    }
+                }
+            }
+        }
+
+        
+        .header__time{
+            color: #fff; 
+            font-weight: 200;
+            font-size: 2rem;
+        }
+    }
+}

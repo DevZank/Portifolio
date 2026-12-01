@@ -1,0 +1,24 @@
+.carrossel {
+    display: flex;
+    flex-direction: row;
+    padding: 30px 130px;
+    gap: 20px;
+}
+
+.carrossel {
+    --card-w: 120px;
+    --card-w-selected: 200px;
+    --gap: 16px;
+
+    overflow: hidden;
+    padding: 40px 0 60px 80px;
+}
+
+.carrossel-trilha {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap);
+
+    transform: translateX(calc(var(--index) * -1 * (var(--card-w) + var(--gap))));
+    transition: transform 0.35s ease;
+}

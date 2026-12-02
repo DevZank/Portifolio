@@ -1,0 +1,94 @@
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 100px 160px 0 160px;
+
+    .hero__content {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+
+        span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid #fff;
+            padding: 5px 10px;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .hero__content__text {
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .hero__content__buttons {
+            display: flex;
+            gap: 10px;
+
+            button {
+                background: #d9d9d917;
+                border: none;
+                color: #fff;
+                font-size: 1.5rem;
+                font-weight: 700;
+                padding: 10px 15px;
+                border-radius: 30px;
+                transition: all 0.3s ease-in-out;
+
+                &:hover {
+                    background-color: #fff;
+                    color: #000;
+                    cursor: pointer;
+                }
+            }
+
+            .hero__content__buttons__button {
+                padding: 10px 80px;
+            }
+        }
+    }
+
+    .hero__time {
+        display: flex;
+        padding: 10px 20px;
+        border-radius: 16px;
+        background: #000000a1;
+
+        font-size: 1.8rem;
+        color: #fff;
+
+        div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        img {
+            width: 40px;
+            height: 40px;
+        }
+    }
+}

@@ -5,7 +5,6 @@ import Card from "../Card/Card";
 
 function Carrossel() {
     const [selectedIndex, setSelectedIndex] = useState(0);
-
     const somRef = useRef(new Audio("./public/sound1.mp3"));
 
     useEffect(() => {
@@ -15,6 +14,7 @@ function Carrossel() {
             som.volume = 1;
             som.play().catch(() => {})
         }
+
         function handleKeyDown(event: KeyboardEvent) {
             if (event.key === "ArrowRight") {
                 // vai para o próximo.

@@ -1,0 +1,34 @@
+.explorar {
+    padding: 80px 160px;
+
+    h2 {
+        font-weight: 400;
+        color: #cccccc;
+    }
+
+    .explorar__cards {
+        display: flex;
+        gap: 30px;
+        margin-top: 30px;
+
+        .explorar__card {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: all 0.3s ease-in-out;
+
+                &:hover {
+                    filter: brightness(0.5);
+                    scale: 1.1;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+}

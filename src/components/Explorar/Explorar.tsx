@@ -3,10 +3,14 @@ import CardExplorar from "./CardExplorar/CardExplorar";
 
 function Explorar() {
     return (
-        <div>
-            <h2>Explorar</h2>
+        <div className="explorar">
+            <h2>Detalhes</h2>
 
-            <div>
+            <div className="explorar__cards">
+                <CardExplorar />
+                <CardExplorar />
+                <CardExplorar />
+                <CardExplorar />
                 <CardExplorar />
                 <CardExplorar />
                 <CardExplorar />

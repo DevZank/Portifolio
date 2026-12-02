@@ -2,7 +2,7 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    padding: 100px 160px 0 160px;
+    padding: 80px 160px 0 160px;
 
     .hero__content {
         display: flex;

@@ -5,7 +5,7 @@ import Card from "../Card/Card";
 
 function Carrossel() {
     const [selectedIndex, setSelectedIndex] = useState(0);
-    const somRef = useRef(new Audio("./public/sound1.mp3"));
+    const somRef = useRef(new Audio("/sound1.mp3"));
 
     useEffect(() => {
         function playSound() {

@@ -19,9 +19,9 @@ function Header() {
             </div>
             <nav> 
                 <div className="header__nav-buttons">
-                    <button className="header__nav-button"><img src="./public/document.png" alt="" /></button>
-                    <button className="header__nav-button"><img src="./public/config.png" alt="" /></button>
-                    <button className="header__nav-button"><img src="./public/user.png" alt="" /></button>
+                    <button className="header__nav-button"><img src="/document.png" alt="" /></button>
+                    <button className="header__nav-button"><img src="/config.png" alt="" /></button>
+                    <button className="header__nav-button"><img src="/user.png" alt="" /></button>
                 </div>
 
                 <span className="header__time">{now}</span>

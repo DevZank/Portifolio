@@ -34,3 +34,23 @@
     }
 }
 
+/* ===================== RESPONSIVO ===================== */
+
+/* O card deixa de ter largura fixa e ocupa a coluna da grade */
+@media (max-width: 768px) {
+    .card-explorar__container {
+        align-items: stretch;
+
+        .card-explorar {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 2 / 1;
+        }
+
+        .card-explorar__title {
+            font-size: 1rem;
+            padding: 8px 4px;
+            text-align: center;
+        }
+    }
+}

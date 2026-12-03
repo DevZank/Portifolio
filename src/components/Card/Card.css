@@ -58,3 +58,25 @@
 .card.selected span {
     opacity: 1;                    /* só o selecionado mostra o título, igual no PS5 */
 }
+
+/* ===================== RESPONSIVO ===================== */
+
+@media (max-width: 1024px) {
+    /* a altura acompanha a largura (que vem do Carrossel.css),
+       assim o card continua quadrado quando diminui */
+    .card { height: var(--card-w); }
+    .card.selected { height: var(--card-w-selected); }
+
+    .card.selected span {
+        font-size: 1.7rem;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .card.selected span { font-size: 1.3rem; }
+}
+
+@media (max-width: 480px) {
+    .card.selected span { font-size: 1.1rem; }
+}

@@ -21,3 +21,33 @@
     transform: translateX(calc(var(--index) * -1 * (var(--card-w) + var(--gap))));
     transition: transform 0.35s ease;
 }
+
+/* ===================== RESPONSIVO ===================== */
+/* Só troca o valor das variáveis: o tamanho dos cards e o
+   deslizamento (translateX) se ajustam sozinhos. */
+
+@media (max-width: 1024px) {
+    .carrossel {
+        --card-w: 100px;
+        --card-w-selected: 170px;
+        padding: 30px 0 50px 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .carrossel {
+        --card-w: 80px;
+        --card-w-selected: 130px;
+        --gap: 12px;
+        padding: 20px 0 40px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .carrossel {
+        --card-w: 64px;
+        --card-w-selected: 110px;
+        --gap: 10px;
+        padding: 16px 0 32px 16px;
+    }
+}

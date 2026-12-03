@@ -32,3 +32,43 @@
         }
     }
 }
+
+/* ===================== RESPONSIVO ===================== */
+
+/* Se os cards não couberem lado a lado, descem para a linha de baixo
+   (em tela grande, onde cabem, nada muda) */
+.explorar .explorar__cards {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+    .explorar {
+        padding: 60px 60px;
+
+        .explorar__cards { gap: 20px; }
+    }
+}
+
+/* Vira uma grade: quantas colunas couberem, todas do mesmo tamanho */
+@media (max-width: 768px) {
+    .explorar {
+        padding: 40px 20px;
+
+        .explorar__cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 16px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .explorar {
+        padding: 32px 16px;
+
+        .explorar__cards {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+    }
+}

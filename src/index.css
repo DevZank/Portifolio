@@ -29,3 +29,10 @@ main{
     filter: brightness(0.5);
   }
 }
+
+/* ===================== RESPONSIVO ===================== */
+/* Garante que o fundo cubra a tela toda, mesmo quando o
+   conteúdo é mais baixo que a tela (ex.: tablet em pé) */
+main {
+  min-height: 100vh;
+}

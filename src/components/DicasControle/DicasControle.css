@@ -1,0 +1,83 @@
+/* Barrinha de dicas do controle, no canto de baixo da tela (estilo PS5) */
+.dicas-controle {
+    position: fixed;
+    right: 32px;
+    bottom: 24px;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    background: #000000b3;
+    backdrop-filter: blur(8px);
+
+    color: #fff;
+    font-size: 0.9rem;
+    animation: dicas-aparecer 0.4s ease;
+
+    span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+}
+
+/* Cada botão desenhado: bolinha (A, B, X, Y) ou pílula (LB, RB) */
+.dicas-controle__botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.dicas-controle__botao--ombro {
+    padding: 0 8px;
+    border-radius: 6px;
+}
+
+/* cores de cada botão, iguais às do controle de verdade */
+.dicas-controle__botao--xbox-a { background: #3fb950; color: #fff; }
+.dicas-controle__botao--xbox-b { background: #e5484d; color: #fff; }
+.dicas-controle__botao--xbox-x { background: #3b82f6; color: #fff; }
+.dicas-controle__botao--xbox-y { background: #f5c518; color: #0a0c1e; }
+
+.dicas-controle__botao--playstation-a,
+.dicas-controle__botao--playstation-b,
+.dicas-controle__botao--playstation-x,
+.dicas-controle__botao--playstation-y { background: #0a0c1e; border: 1.5px solid; font-size: 0.75rem; }
+.dicas-controle__botao--playstation-a { color: #7ea6ff; }
+.dicas-controle__botao--playstation-b { color: #ff6b7a; }
+.dicas-controle__botao--playstation-x { color: #f19bd6; }
+.dicas-controle__botao--playstation-y { color: #40e0c0; }
+
+@keyframes dicas-aparecer {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Em telas pequenas fica mais compacta */
+@media (max-width: 768px) {
+    .dicas-controle {
+        right: 50%;
+        transform: translateX(50%);
+        bottom: 16px;
+        gap: 14px;
+        padding: 8px 14px;
+        font-size: 0.8rem;
+        animation: none;
+    }
+}
+
+/* Celular: sem espaço para tudo, mostra só os botões */
+@media (max-width: 600px) {
+    .dicas-controle span { font-size: 0; gap: 4px; }
+    .dicas-controle__botao { font-size: 0.7rem; }
+}

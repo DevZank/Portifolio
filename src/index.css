@@ -36,3 +36,159 @@ main{
 main {
   min-height: 100vh;
 }
+
+
+/* ===================== NAVEGAÇÃO (setas / WASD) ===================== */
+/* Contorno branco em quem está selecionado (teclado ou clique)
+   (o card do carrossel já tem o contorno dele, por isso fica de fora) */
+/* Só aparece com teclado/controle: com o mouse, cada botão já tem o próprio efeito */
+[data-linha]:not(.card):focus {
+  outline: none;
+}
+
+html[data-navegacao="teclado"] [data-linha]:not(.card):focus {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+
+/* ===================== ABAS (Projetos / Mídia) ===================== */
+/* O conteúdo da aba aparece suavemente quando você troca de aba */
+.aba {
+  animation: aba-entrar 0.4s ease;
+}
+
+@keyframes aba-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aba { animation: none; }
+}
+
+
+/* ===================== AJUSTE: FUNDO ATÉ O FIM DA PÁGINA ===================== */
+/* A imagem de fundo era tratada como "texto" e deixava um espacinho branco
+   embaixo da página. Como bloco, ela ocupa só o espaço dela. */
+.background img {
+  display: block;
+}
+
+/* Garantia: se sobrar qualquer espaço fora do fundo, ele fica escuro, não branco.
+   Só no html! Se pintar o body também, a cor fica POR CIMA do fundo
+   (que usa z-index: -1) e esconde a imagem. */
+html {
+  background-color: #05060f;
+}
+
+
+/* ===================== FUNDO COM TRANSIÇÃO E MÚSICA ===================== */
+/* As camadas do fundo ficam uma sobre a outra; a nova aparece devagar,
+   com um zoom bem leve, e a antiga é removida no fim */
+.background {
+  overflow: hidden;
+}
+
+.background .fundo__camada {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.2s ease, transform 8s ease-out;
+}
+
+.background .fundo__camada--visivel {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background .fundo__camada { transform: none; transition: opacity 0.6s ease; }
+}
+
+/* controle de volume da música, no canto de baixo:
+   a barra fica EM PÉ, em cima do alto-falante */
+.controle-volume {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column-reverse; /* alto-falante embaixo, barra em cima */
+  align-items: center;
+  gap: 10px;
+  padding: 14px 4px 4px;
+  border-radius: 999px;
+  background: #000000b3;
+  backdrop-filter: blur(8px);
+}
+
+.controle-volume__botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.controle-volume__botao:hover {
+  transform: scale(1.1);
+  background: #ffffff1a;
+}
+
+/* a barra em pé: "writing-mode" deita o controle na vertical
+   e "direction: rtl" faz o 0% ficar embaixo e o 100% em cima.
+   Branca do chão até o nível do volume (--nivel vem do React), apagada acima */
+.controle-volume__barra {
+  appearance: none;
+  -webkit-appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 4px;
+  height: 90px;
+  margin: 0;
+  border-radius: 999px;
+  background: linear-gradient(to top, #fff var(--nivel, 30%), #ffffff40 var(--nivel, 30%));
+  cursor: pointer;
+}
+
+.controle-volume__barra::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px #0008;
+}
+
+.controle-volume__barra::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.controle-volume__barra:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 6px;
+}
+
+/* celular: um pouco mais perto do canto e barra menor */
+@media (max-width: 600px) {
+  .controle-volume { left: 12px; bottom: 12px; }
+  .controle-volume__barra { height: 70px; }
+}

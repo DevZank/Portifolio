@@ -1,0 +1,25 @@
+/* ===================== ABA MÍDIA ===================== */
+/* O carrossel e o bloco de informações reaproveitam o CSS do
+   Carrossel e do Hero. Aqui ficam só os ajustes da aba Mídia. */
+
+/* Logo da rede: branco, centralizado no quadrado colorido */
+.midia .card img {
+    object-fit: contain;
+    padding: 24%;
+    filter: brightness(0) invert(1);
+}
+
+/* Frase de descrição (menor que o texto do Hero) */
+.midia .hero .hero__content .midia__descricao {
+    max-width: 560px;
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #ffffffb3;
+}
+
+@media (max-width: 768px) {
+    .midia .hero .hero__content .midia__descricao {
+        font-size: 1rem;
+    }
+}

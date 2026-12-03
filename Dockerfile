@@ -4,6 +4,10 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
+# Endereço da API. O docker-compose passa "/api".
+# Vazio = o site usa os dados de exemplo (src/dados/exemplo.ts)
+ARG VITE_API_URL=
+ENV VITE_API_URL=$VITE_API_URL
 RUN npm run build
 
 # ===== FASE 2: servir o site =====

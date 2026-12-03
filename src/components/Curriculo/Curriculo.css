@@ -1,0 +1,346 @@
+/* ===================== CURRÍCULO ===================== */
+/* Mesmo visual escuro e "de vidro" dos blocos de Detalhes */
+
+.curriculo {
+    padding: 40px 160px 80px 160px;
+    color: #fff;
+}
+
+/* ---------- topo ---------- */
+.curriculo__topo {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.curriculo__foto {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 6px #ffffff1f;
+}
+
+.curriculo__identidade {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    h1 {
+        font-size: 2.6rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+}
+
+.curriculo__titulo {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: #ffffffcc;
+}
+
+.curriculo__local {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff99;
+
+    svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+    }
+}
+
+.curriculo__acoes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* botões iguais aos do Hero */
+.curriculo__botao {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 30px;
+    background: #d9d9d917;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+
+    &:hover,
+    &:focus {
+        background: #fff;
+        color: #000;
+    }
+}
+
+.curriculo__botao--principal {
+    background: #ffffff2e;
+}
+
+/* ---------- seções ---------- */
+.curriculo__grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.curriculo__secao {
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid #ffffff14;
+    background: #00000073;
+    backdrop-filter: blur(8px);
+    transition: background 0.3s ease;
+
+    h2 {
+        margin-bottom: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #ffffff99;
+    }
+
+    &:hover,
+    &:focus {
+        background: #000000a1;
+    }
+}
+
+.curriculo__secao--inteira {
+    grid-column: 1 / -1;
+}
+
+.curriculo__texto {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: #ffffffde;
+}
+
+/* etiqueta pequena (período, nível do idioma) */
+.curriculo__etiqueta {
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: #ffffff1a;
+    font-size: 0.8rem;
+    color: #ffffffcc;
+    white-space: nowrap;
+}
+
+/* experiência */
+.curriculo__experiencia {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 18px;
+
+    & + & {
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid #ffffff14;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+}
+
+.curriculo__logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    object-fit: contain;
+    background: #fff;
+}
+
+.curriculo__logo--letra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff1f;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.curriculo__experiencia-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.curriculo__empresa {
+    margin-top: 4px;
+    color: #ffffff99;
+}
+
+.curriculo__atividades {
+    margin-top: 14px;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    line-height: 1.5;
+    color: #ffffffd9;
+
+    li::marker {
+        color: #ffffff66;
+    }
+}
+
+/* tecnologias */
+.curriculo__tecnologias {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 12px;
+
+    li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 6px;
+        border-radius: 12px;
+        background: #ffffff0d;
+        font-size: 0.85rem;
+        text-align: center;
+    }
+
+    img {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* formação: linha do tempo vertical */
+.curriculo__linha-do-tempo {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-left: 2px solid #ffffff26;
+    padding-left: 20px;
+
+    li {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        &::before {
+            content: "";
+            position: absolute;
+            left: -27px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #fff;
+        }
+    }
+
+    span { color: #ffffffcc; }
+    small { color: #ffffff80; font-size: 0.85rem; }
+}
+
+/* cursos */
+.curriculo__cursos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    li {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    strong { font-weight: 500; }
+    small { color: #ffffff80; font-size: 0.85rem; }
+}
+
+/* idiomas com bandeira */
+.curriculo__idiomas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.05rem;
+    }
+
+    img {
+        width: 36px;
+        height: 24px;
+        object-fit: cover;
+        border-radius: 4px;
+        box-shadow: 0 0 0 1px #ffffff26;
+    }
+
+    .curriculo__etiqueta {
+        margin-left: auto;
+    }
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width: 1024px) {
+    .curriculo {
+        padding: 30px 60px 60px 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .curriculo {
+        padding: 24px 20px 40px 20px;
+    }
+
+    .curriculo__topo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .curriculo__foto {
+        width: 110px;
+        height: 110px;
+    }
+
+    .curriculo__identidade h1 {
+        font-size: 1.9rem;
+    }
+
+    .curriculo__grade {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .curriculo__secao {
+        padding: 20px;
+    }
+
+    .curriculo__experiencia {
+        grid-template-columns: 44px 1fr;
+        gap: 14px;
+    }
+
+    .curriculo__logo {
+        width: 44px;
+        height: 44px;
+    }
+}

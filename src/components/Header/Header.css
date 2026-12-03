@@ -45,7 +45,7 @@
             display: flex;
             gap: 20px;
 
-            .header__nav-button{
+            button{
                 background: none;
                 border: none;
                 width: 40px;
@@ -61,11 +61,14 @@
                     transition: all 0.3s ease-in-out;
 
                     &:hover{
-                        filter: invert(0.5);
-                        scale: 0.8;
+                        scale: 1.2;
                         cursor: pointer;
                     }
                 }
+            }
+
+            .header__nav-button{
+                filter: invert(1);
             }
         }
 
@@ -159,4 +162,126 @@
             .header__time { font-size: 1rem; }
         }
     }
+}
+
+/* ===================== NAVEGAÇÃO (setas / WASD) ===================== */
+/* Botão de texto selecionado (teclado ou clique) acende em branco */
+.header .header__buttons .header__button:focus {
+    color: #fff;
+    border-radius: 6px;
+}
+
+/* ===================== PERFIL EM DESTAQUE ===================== */
+/* Foto + nome + "Ver perfil": quem não conhece o PS5 entende que é clicável */
+.header nav .header__perfil {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 16px 4px 4px;
+    border: 1px solid #ffffff2e;
+    border-radius: 999px;
+    background: #00000059;
+    backdrop-filter: blur(8px);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+
+    img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 0 2px #fff;    /* anel branco em volta da foto */
+    }
+
+    &:hover {
+        background: #ffffff1f;
+        border-color: #ffffff66;
+        transform: translateY(-2px);
+    }
+}
+
+/* página do currículo aberta: a pílula fica "acesa" */
+.header nav .header__perfil--aberto {
+    background: #ffffff2e;
+    border-color: #ffffff80;
+}
+
+.header__perfil-texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+
+    strong {
+        font-size: 0.95rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    small {
+        font-size: 0.75rem;
+        color: #ffffffa6;
+        white-space: nowrap;
+    }
+}
+
+/* na primeira vez, um "pulso" suave em volta da foto chama atenção (só 3 vezes) */
+.header nav .header__perfil img {
+    animation: perfil-pulso 1.6s ease-out 1s 3;
+}
+
+@keyframes perfil-pulso {
+    0%   { box-shadow: 0 0 0 2px #fff, 0 0 0 2px #ffffff99; }
+    100% { box-shadow: 0 0 0 2px #fff, 0 0 0 14px #ffffff00; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header nav .header__perfil img { animation: none; }
+}
+
+/* telas pequenas: só a foto com o anel (o texto não cabe) */
+@media (max-width: 768px) {
+    .header nav .header__perfil {
+        padding: 2px;
+        img { width: 32px; height: 32px; }
+    }
+    .header__perfil-texto { display: none; }
+}
+
+@media (max-width: 480px) {
+    .header nav .header__perfil img { width: 26px; height: 26px; }
+}
+
+/* foto do perfil + marquinha do botão do controle no canto */
+.header__perfil-foto {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+}
+
+.header__perfil-atalho {
+    position: absolute;
+    right: -6px;
+    bottom: -4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #0a0c1e;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1;
+    animation: atalho-aparecer 0.3s ease;
+}
+
+/* Y do Xbox: amarelo / △ do PlayStation: verde-água */
+.header__perfil-atalho--xbox { background: #f5c518; color: #0a0c1e; }
+.header__perfil-atalho--playstation { background: #0a0c1e; color: #40e0c0; border-color: #40e0c0; }
+
+@keyframes atalho-aparecer {
+    from { transform: scale(0); }
+    to   { transform: scale(1); }
 }

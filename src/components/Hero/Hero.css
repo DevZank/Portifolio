@@ -180,3 +180,17 @@
         }
     }
 }
+
+/* ===================== NAVEGAÇÃO (setas / WASD) ===================== */
+/* Botões selecionados (teclado ou clique) ficam iguais ao hover do mouse */
+.hero .hero__content .hero__content__buttons button:focus {
+    background-color: #fff;
+    color: #000;
+}
+
+/* ===================== DADOS ===================== */
+/* "Iniciar" apagado quando o projeto ainda não tem link no ar */
+.hero .hero__content .hero__content__buttons .hero__botao--indisponivel {
+    opacity: 0.45;
+    cursor: not-allowed;
+}

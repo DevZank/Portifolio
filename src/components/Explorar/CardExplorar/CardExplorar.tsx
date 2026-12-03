@@ -3,8 +3,8 @@ import "./CardExplorar.css";
 function CardExplorar() {
     return (
         <div className="card-explorar__container">
-            <div className="card-explorar">
-                <img src="https://i.ytimg.com/c_exp/UgxdJ_o0mXin3THMhPh4AaABAg/IMZjSAIysFMWM_webp_animated_original_aspect_ratio.webp?sqp=CIvcvNgGGOCoAQ==&rs=AOn4CLCqiD2b_6zDEdvuGzNvgGJEqe_2fw"/>
+            <div className="card-explorar" tabIndex={0} data-linha={4}>
+                <img src="https://media.tenor.com/uzCw1a_IdXgAAAAM/cat-ai.gif"/>
             </div>
             <span className="card-explorar__title">Title</span>
         </div>

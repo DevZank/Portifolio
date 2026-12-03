@@ -51,8 +51,6 @@
 
 .card.selected {
     width: var(--card-w-selected);
-    outline: 3px solid white;
-    outline-offset: 3px;
 }
 
 .card.selected span {
@@ -79,4 +77,41 @@
 
 @media (max-width: 480px) {
     .card.selected span { font-size: 1.1rem; }
+}
+
+/* ===================== AJUSTE: SEM BORDA BRANCA ===================== */
+/* O fundo branco do card "vazava" pela borda arredondada das logos escuras.
+   Transparente, só a imagem aparece. (Na aba Mídia a cor vem do próprio card.) */
+.card {
+    background-color: transparent;
+}
+
+/* ===================== CARD DE ÍCONE (ex.: Biblioteca) ===================== */
+/* O ícone fica centralizado e inteiro, com uma borda sutil para o quadrado aparecer */
+.card.card--icone {
+    border: 1px solid #ffffff26;
+}
+
+.card.card--icone img {
+    object-fit: contain;
+    padding: 26%;
+}
+
+/* ===================== BORDA BRANCA = ONDE VOCÊ ESTÁ ===================== */
+/* O card escolhido fica maior e mostra o nome, mas a borda branca só aparece
+   onde a pessoa está agora (o modo vem do useNavegacao, no <html>):
+   - teclado/controle: no card selecionado pelas setas (se subir pro topo, a borda sai)
+   - mouse: no card que está embaixo do cursor */
+html[data-navegacao="teclado"] .card:focus,
+html[data-navegacao="mouse"] .card:hover {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.card {
+    cursor: pointer;
+}
+
+.card:focus {
+    outline: none;
 }

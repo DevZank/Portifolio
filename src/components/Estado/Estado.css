@@ -1,0 +1,56 @@
+/* Telas de "carregando", "erro" e "vazio" */
+.estado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    min-height: 60vh;
+    padding: 40px 20px;
+    text-align: center;
+    color: #fff;
+}
+
+.estado__titulo {
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.estado__detalhe {
+    font-size: 1rem;
+    color: #ffffff99;
+}
+
+/* bolinha girando */
+.estado__girando {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid #ffffff33;
+    border-top-color: #fff;
+    animation: estado-girar 0.9s linear infinite;
+}
+
+@keyframes estado-girar {
+    to { transform: rotate(360deg); }
+}
+
+/* botão "Tentar de novo" (igual aos do Hero) */
+.estado__botao {
+    margin-top: 8px;
+    padding: 10px 40px;
+    border: none;
+    border-radius: 30px;
+    background: #d9d9d917;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+
+    &:hover,
+    &:focus {
+        background: #fff;
+        color: #000;
+    }
+}

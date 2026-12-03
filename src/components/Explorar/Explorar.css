@@ -72,3 +72,257 @@
         }
     }
 }
+
+/* ===================== BLOCOS DE DETALHES ===================== */
+/* Os 3 blocos: Sobre o projeto | Tecnologias | Andamento */
+
+.explorar .explorar__blocos {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr; /* o do meio é um pouco maior */
+    gap: 24px;
+    margin-top: 30px;
+}
+
+/* Cada bloco: caixa escura meio transparente, estilo PS5 */
+.explorar .explorar__bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid #ffffff14;
+    background: #00000073;
+    backdrop-filter: blur(8px);
+    color: #fff;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.explorar .explorar__bloco:hover,
+.explorar .explorar__bloco:focus {
+    background: #000000a1;
+    transform: translateY(-4px);
+}
+
+.explorar .explorar__bloco-titulo {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff99;
+}
+
+/* ESQUERDA: descrição */
+.explorar .explorar__descricao {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #ffffffde;
+}
+
+/* MEIO: ícones das tecnologias */
+.explorar .explorar__stacks {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 ícones por linha */
+    gap: 14px;
+}
+
+.explorar .explorar__stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 8px;
+    border-radius: 12px;
+    background: #ffffff0d;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+
+    img {
+        width: 40px;
+        height: 40px;
+    }
+
+    &:hover {
+        background: #ffffff1f;
+    }
+}
+
+/* DIREITA: linha do tempo das etapas (bolinhas ligadas por um traço) */
+.explorar .explorar__etapas {
+    list-style: none;
+    display: flex;
+}
+
+.explorar .explorar__etapa {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.95rem;
+    color: #ffffff80;
+
+    /* a bolinha */
+    &::before {
+        content: "";
+        position: relative;
+        z-index: 1;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #2a2a3a;
+        border: 2px solid #ffffff55;
+    }
+
+    /* o traço até a próxima bolinha */
+    &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 7px;
+        left: 50%;
+        width: 100%;
+        height: 2px;
+        background: #ffffff33;
+    }
+}
+
+/* etapas já feitas: bolinha e traço brancos */
+.explorar .explorar__etapa--feita {
+    color: #ffffffcc;
+
+    &::before {
+        background: #fff;
+        border-color: #fff;
+    }
+
+    &::after {
+        background: #fff !important;
+    }
+}
+
+/* etapa atual: bolinha branca com brilho em volta */
+.explorar .explorar__etapa--atual {
+    color: #fff;
+    font-weight: 600;
+
+    &::before {
+        background: #fff;
+        border-color: #fff;
+        animation: explorar-pulso 2s ease-in-out infinite;
+    }
+
+    /* traço que sai da etapa atual: vai "apagando" (em andamento) */
+    &::after {
+        background: linear-gradient(90deg, #fff, #ffffff33) !important;
+    }
+}
+
+/* a bolinha da etapa atual "respira" */
+@keyframes explorar-pulso {
+    0%, 100% { box-shadow: 0 0 0 4px #ffffff2e; }
+    50%      { box-shadow: 0 0 0 9px #ffffff12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .explorar .explorar__etapa--atual::before { animation: none; }
+}
+
+/* nome da etapa + texto pequeno embaixo (Concluída / Em andamento / A seguir) */
+.explorar .explorar__etapa-nome {
+    margin-top: 6px;
+}
+
+.explorar .explorar__etapa-status {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #ffffff66;
+}
+
+/* link do GitHub: ícone + nome + seta, como uma "linha" clicável */
+.explorar .explorar__github {
+    margin-top: auto; /* empurra o link para o fundo do bloco */
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 18px 10px 10px;
+    border-radius: 14px;
+    border: 1px solid #ffffff1a;
+    background: #ffffff0f;
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+
+    /* ícone do GitHub dentro de uma bolinha branca */
+    img {
+        width: 40px;
+        height: 40px;
+        padding: 6px;
+        border-radius: 50%;
+        background: #fff;
+        transition: filter 0.3s ease-in-out;
+    }
+
+    .explorar__github-texto {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        strong {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        small {
+            font-size: 0.8rem;
+            color: #ffffff99;
+            transition: color 0.3s ease-in-out;
+        }
+    }
+
+    .explorar__github-seta {
+        margin-left: auto;
+        font-size: 1.3rem;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    /* passando o mouse ou selecionado: fica branco, igual aos botões do Hero */
+    &:hover,
+    &:focus {
+        background: #fff;
+        color: #000;
+
+        img { filter: invert(1); } /* a bolinha vira preta e o gato fica branco */
+        small { color: #00000099; }
+        .explorar__github-seta { transform: translate(3px, -3px); }
+    }
+}
+
+/* Responsivo dos blocos */
+@media (max-width: 1024px) {
+    .explorar .explorar__blocos {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* o bloco "Andamento" desce e ocupa a largura toda */
+    .explorar .explorar__bloco:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .explorar .explorar__blocos {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .explorar .explorar__bloco {
+        padding: 20px;
+    }
+
+    .explorar .explorar__descricao {
+        font-size: 1rem;
+    }
+}

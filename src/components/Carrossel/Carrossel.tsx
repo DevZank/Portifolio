@@ -1,53 +1,41 @@
 import "./Carrossel.css";
-import { useState, useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import Card from "../Card/Card";
+import type { Projeto } from "../../tipos";
+import { ICONE_BIBLIOTECA } from "../Biblioteca/icone";
 
-function Carrossel() {
-    const [selectedIndex, setSelectedIndex] = useState(0);
-    const somRef = useRef(new Audio("/sound1.mp3"));
+type CarrosselProps = {
+    projetos: Projeto[]                      // lista que veio da API (ou do exemplo)
+    selecionado: number                      // posição do card selecionado
+    onSelecionar: (indice: number) => void   // avisa quando outro card é selecionado
+}
 
-    useEffect(() => {
-        function playSound() {
-            const som = somRef.current;
-            som.currentTime = 0;
-            som.volume = 1;
-            som.play().catch(() => {})
-        }
-
-        function handleKeyDown(event: KeyboardEvent) {
-            if (event.key === "ArrowRight") {
-                // vai para o próximo.
-                playSound();
-                setSelectedIndex((atual) => (atual + 1) % 11);
-            } else if (event.key === "ArrowLeft") {
-                // vai para o anterior.
-                playSound();
-                setSelectedIndex((atual) => (atual - 1 + 11) % 11);
-            }
-        }
-
-        window.addEventListener("keydown", handleKeyDown);
-
-        return () => {
-            window.removeEventListener("keydown", handleKeyDown);
-        }
-    }, [])
-
+// As setas/WASD/controle e o som ficam no hook useNavegacao (src/hooks).
+// Aqui o carrossel só monta os cards e desliza até o selecionado.
+function Carrossel({ projetos, selecionado, onSelecionar }: CarrosselProps) {
     return (
         <div className="carrossel">
-            <div className="carrossel-trilha" style={{ "--index": selectedIndex } as CSSProperties}>
-                <Card title="Portifólio" imageSrc="https://i.ytimg.com/c_exp/UgxdJ_o0mXin3THMhPh4AaABAg/IMZjSAIysFMWM_webp_animated_original_aspect_ratio.webp?sqp=CIvcvNgGGOCoAQ==&rs=AOn4CLCqiD2b_6zDEdvuGzNvgGJEqe_2fw" selected={selectedIndex === 0} />
-                <Card title="Card 1" imageSrc="https://i.ytimg.com/c_exp/UgxdJ_o0mXin3THMhPh4AaABAg/IMZjSAIysFMWM_webp_animated_original_aspect_ratio.webp?sqp=CIvcvNgGGOCoAQ==&rs=AOn4CLCqiD2b_6zDEdvuGzNvgGJEqe_2fw" selected={selectedIndex === 1} />
-                <Card title="Card 2" imageSrc="https://i.ytimg.com/c_exp/UgxdJ_o0mXin3THMhPh4AaABAg/IMZjSAIysFMWM_webp_animated_original_aspect_ratio.webp?sqp=CIvcvNgGGOCoAQ==&rs=AOn4CLCqiD2b_6zDEdvuGzNvgGJEqe_2fw" selected={selectedIndex === 2} />
-                <Card title="Card 3" imageSrc="https://i.ytimg.com/c_exp/UgxdJ_o0mXin3THMhPh4AaABAg/IMZjSAIysFMWM_webp_animated_original_aspect_ratio.webp?sqp=CIvcvNgGGOCoAQ==&rs=AOn4CLCqiD2b_6zDEdvuGzNvgGJEqe_2fw" selected={selectedIndex === 3} />
-                <Card title="Card 4" imageSrc="https://i.ytimg.com/c_exp/UgxdJ_o0mXin3THMhPh4AaABAg/IMZjSAIysFMWM_webp_animated_original_aspect_ratio.webp?sqp=CIvcvNgGGOCoAQ==&rs=AOn4CLCqiD2b_6zDEdvuGzNvgGJEqe_2fw" selected={selectedIndex === 4} />
-                <Card title="Card 5" imageSrc="https://i.ytimg.com/c_exp/UgxdJ_o0mXin3THMhPh4AaABAg/IMZjSAIysFMWM_webp_animated_original_aspect_ratio.webp?sqp=CIvcvNgGGOCoAQ==&rs=AOn4CLCqiD2b_6zDEdvuGzNvgGJEqe_2fw" selected={selectedIndex === 5} />
-                <Card title="Card 6" imageSrc="https://i.ytimg.com/c_exp/UgxdJ_o0mXin3THMhPh4AaABAg/IMZjSAIysFMWM_webp_animated_original_aspect_ratio.webp?sqp=CIvcvNgGGOCoAQ==&rs=AOn4CLCqiD2b_6zDEdvuGzNvgGJEqe_2fw" selected={selectedIndex === 6} />
-                <Card title="Card 7" imageSrc="https://i.ytimg.com/c_exp/UgxdJ_o0mXin3THMhPh4AaABAg/IMZjSAIysFMWM_webp_animated_original_aspect_ratio.webp?sqp=CIvcvNgGGOCoAQ==&rs=AOn4CLCqiD2b_6zDEdvuGzNvgGJEqe_2fw" selected={selectedIndex === 7} />
-                <Card title="Card 8" imageSrc="https://i.ytimg.com/c_exp/UgxdJ_o0mXin3THMhPh4AaABAg/IMZjSAIysFMWM_webp_animated_original_aspect_ratio.webp?sqp=CIvcvNgGGOCoAQ==&rs=AOn4CLCqiD2b_6zDEdvuGzNvgGJEqe_2fw" selected={selectedIndex === 8} />
-                <Card title="Card 9" imageSrc="https://i.ytimg.com/c_exp/UgxdJ_o0mXin3THMhPh4AaABAg/IMZjSAIysFMWM_webp_animated_original_aspect_ratio.webp?sqp=CIvcvNgGGOCoAQ==&rs=AOn4CLCqiD2b_6zDEdvuGzNvgGJEqe_2fw" selected={selectedIndex === 9} />
-                <Card title="Card 10" imageSrc="https://i.ytimg.com/c_exp/UgxdJ_o0mXin3THMhPh4AaABAg/IMZjSAIysFMWM_webp_animated_original_aspect_ratio.webp?sqp=CIvcvNgGGOCoAQ==&rs=AOn4CLCqiD2b_6zDEdvuGzNvgGJEqe_2fw" selected={selectedIndex === 10} />
+            <div className="carrossel-trilha" style={{ "--index": selecionado } as CSSProperties}>
+                {projetos.map((projeto, i) => (
+                    <Card
+                        key={projeto.id}
+                        title={projeto.titulo}
+                        imageSrc={projeto.imagem}
+                        selected={selecionado === i}
+                        onFocus={() => onSelecionar(i)}
+                    />
+                ))}
+
+                {/* Card fixo no fim: Biblioteca (mostra os projetos pequenos) */}
+                <Card
+                    key="biblioteca"
+                    title="Biblioteca"
+                    imageSrc={ICONE_BIBLIOTECA}
+                    cor="#14172e"
+                    icone
+                    selected={selecionado === projetos.length}
+                    onFocus={() => onSelecionar(projetos.length)}
+                />
             </div>
         </div>
     )

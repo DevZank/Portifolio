@@ -1,0 +1,36 @@
+# A cada "git push" na main: confere se o site monta sem erro e, se montar, atualiza a VPS.
+# Precisa de 2 segredos no GitHub (Settings → Secrets and variables → Actions):
+#   VPS_HOST    → o IP da VPS
+#   VPS_SSH_KEY → a chave SSH privada que pode entrar na VPS
+name: Conferir e publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # botão "Run workflow" para publicar na mão, se precisar
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  publicar:
+    needs: conferir        # só publica se o site montar sem erro
+    runs-on: ubuntu-latest
+    concurrency: publicar-vps
+    steps:
+      - uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: root
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            cd ~/backend && git pull --ff-only
+            bash ~/backend/deploy/atualizar.sh frontend

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { EVENTO_DADOS_ATUALIZADOS } from "../servicos/api";
 
 /*
   Hook que busca dados e avisa o componente em que pé está:
@@ -6,6 +7,8 @@ import { useEffect, useState } from "react";
   - erro: a mensagem, se deu problema
   - dados: o que chegou
   - recarregar(): tenta buscar de novo (usado no botão "Tentar de novo")
+  Quando os dados mudam no painel, busca de novo sozinho, sem mostrar "carregando"
+  (a tela continua com os dados antigos até os novos chegarem).
 */
 export function useDados<T>(buscar: () => Promise<T>) {
     const [dados, setDados] = useState<T | null>(null);
@@ -34,6 +37,13 @@ export function useDados<T>(buscar: () => Promise<T>) {
             cancelado = true;
         };
     }, [buscar, tentativa]);
+
+    // Os dados mudaram no painel: busca de novo em silêncio
+    useEffect(() => {
+        const buscarDeNovo = () => setTentativa((t) => t + 1);
+        window.addEventListener(EVENTO_DADOS_ATUALIZADOS, buscarDeNovo);
+        return () => window.removeEventListener(EVENTO_DADOS_ATUALIZADOS, buscarDeNovo);
+    }, []);
 
     function recarregar() {
         setCarregando(true);

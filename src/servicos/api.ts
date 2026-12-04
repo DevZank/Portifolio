@@ -60,3 +60,43 @@ export function buscarBiblioteca(): Promise<ItemBiblioteca[]> {
 export function buscarPerfil(): Promise<Perfil> {
     return buscarUmaVez("/perfil", perfilExemplo);
 }
+
+/*
+  ===================== ATUALIZAÇÃO AUTOMÁTICA =====================
+  Quando você muda algo no painel, o backend muda um "número de versão" (GET /versao).
+  O site pergunta esse número a cada 20 segundos (e quando a aba volta a ficar visível).
+  Se mudou: esquece o que tinha guardado e avisa os componentes para buscar de novo,
+  sem tela de carregamento e sem precisar apertar F5.
+*/
+export const EVENTO_DADOS_ATUALIZADOS = "portfolio:dados-atualizados";
+const INTERVALO_VERIFICACAO = 20_000; // 20 segundos
+
+export function vigiarAtualizacoes(): () => void {
+    if (!API_URL) return () => {}; // dados de exemplo não mudam
+
+    let versaoConhecida: string | null = null;
+
+    async function verificar() {
+        if (document.hidden) return; // aba escondida: não gasta internet à toa
+        try {
+            const resposta = await fetch(`${API_URL}/versao`, { cache: "no-store" });
+            if (!resposta.ok) return;
+            const { versao } = (await resposta.json()) as { versao: string };
+            if (versaoConhecida !== null && versao !== versaoConhecida) {
+                guardado.clear();
+                window.dispatchEvent(new Event(EVENTO_DADOS_ATUALIZADOS));
+            }
+            versaoConhecida = versao;
+        } catch {
+            /* sem internet ou backend fora do ar: tenta de novo na próxima */
+        }
+    }
+
+    verificar();
+    const timer = setInterval(verificar, INTERVALO_VERIFICACAO);
+    document.addEventListener("visibilitychange", verificar);
+    return () => {
+        clearInterval(timer);
+        document.removeEventListener("visibilitychange", verificar);
+    };
+}

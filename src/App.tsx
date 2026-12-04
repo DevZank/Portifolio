@@ -1,4 +1,5 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { vigiarAtualizacoes } from "./servicos/api"
 import type { CSSProperties } from "react"
 import { AmbienteContexto, FUNDO_PADRAO } from "./ambiente/ambiente"
 import type { Ambiente } from "./ambiente/ambiente"
@@ -22,6 +23,9 @@ import { IconeSomAlto, IconeSomBaixo, IconeSomMudo } from "./icones/Icones"
 function App() {
   // Liga a navegação por setas/WASD com som em todo o site
   useNavegacao()
+
+  // Fica de olho no backend: mudou algo no painel, o site se atualiza sozinho
+  useEffect(() => vigiarAtualizacoes(), [])
 
   // Qual aba está aberta: "projetos" (começa nela), "midia" ou "curriculo"
   const [aba, setAba] = useState<Aba>("projetos")

@@ -12,6 +12,12 @@ export type Stack = {
 }
 
 // Um projeto do carrossel
+// Pessoa que trabalhou no projeto (a foto vem do GitHub dela)
+export type Desenvolvedor = {
+    usuario: string   // usuário do GitHub, ex.: "DevZank"
+    nome?: string     // nome que aparece embaixo da foto (se vazio, mostra o @usuario)
+}
+
 // Captura de tela de um projeto (aparece na grade embaixo de Detalhes)
 export type Captura = {
     imagem: string    // link ou arquivo da pasta public, ex.: /capturas/vitra-1.png
@@ -34,6 +40,7 @@ export type Projeto = {
     fundo?: string          // imagem de fundo quando o card está selecionado
     musica?: string         // música de fundo (mp3) quando o card está selecionado
     capturas?: Captura[] // capturas de tela; sem nenhuma, a seção não aparece
+    desenvolvedores?: Desenvolvedor[] // 2 ou mais: aparece o bloco Desenvolvedores em Detalhes
 }
 
 // Um item da aba Mídia (rede social, currículo, e-mail...)

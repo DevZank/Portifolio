@@ -83,6 +83,11 @@
     margin-top: 30px;
 }
 
+/* projeto de uma pessoa só: 2 colunas (Sobre o projeto + Tecnologias) */
+.explorar .explorar__blocos--dois {
+    grid-template-columns: 1fr 1fr;
+}
+
 /* Cada bloco: caixa escura meio transparente, estilo PS5 */
 .explorar .explorar__bloco {
     display: flex;
@@ -306,8 +311,8 @@
         grid-template-columns: 1fr 1fr;
     }
 
-    /* o bloco "Andamento" desce e ocupa a largura toda */
-    .explorar .explorar__bloco:last-child {
+    /* em equipe: o bloco "Desenvolvedores" desce e ocupa a largura toda */
+    .explorar .explorar__blocos--tres .explorar__bloco:last-child {
         grid-column: 1 / -1;
     }
 }
@@ -325,4 +330,92 @@
     .explorar .explorar__descricao {
         font-size: 1rem;
     }
+}
+
+
+/* ===================== DESENVOLVEDORES ===================== */
+/* número de pessoas, numa bolinha ao lado do título */
+.explorar .explorar__total {
+    margin-left: 6px;
+    padding: 1px 9px;
+    border-radius: 20px;
+    background: #ffffff1f;
+    font-size: 0.8em;
+}
+
+/* as fotos: o bloco cresce para preencher a altura e as pessoas ficam no meio dele.
+   --colunas e --foto vêm do código (mudam conforme quantas pessoas são).
+   "justify-content: center" centraliza a última fileira quando ela não está completa */
+.explorar .explorar__devs {
+    --espaco: 20px;
+    list-style: none;
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 24px var(--espaco);
+
+    li {
+        /* todas as pessoas com a mesma largura: (largura do bloco - espaços) / colunas */
+        flex: 0 0 calc((100% - (var(--colunas) - 1) * var(--espaco)) / var(--colunas));
+        min-width: 0;
+    }
+}
+
+/* cada pessoa: foto redonda + nome + @usuario, tudo clicável */
+.explorar .explorar__dev {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 4px;
+    border-radius: 14px;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.25s ease;
+
+    img {
+        /* do tamanho certo para a quantidade de pessoas, sem passar da largura do espaço */
+        width: min(var(--foto), 100%);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #ffffff14;
+        box-shadow: 0 0 0 2px #ffffff40;
+        transition: box-shadow 0.25s ease;
+    }
+
+    &:hover {
+        transform: translateY(-3px);
+
+        img { box-shadow: 0 0 0 3px #fff; }
+    }
+}
+
+/* nome e @usuario: sempre UMA linha; se não couber, termina em "…" */
+.explorar .explorar__dev-nome,
+.explorar .explorar__dev small {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.explorar .explorar__dev-nome {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.explorar .explorar__dev small {
+    margin-top: -4px;
+    font-size: 0.75rem;
+    color: #ffffff8c;
+}
+
+@media (max-width: 768px) {
+    .explorar .explorar__blocos--dois { grid-template-columns: 1fr; }
+    .explorar .explorar__devs { --espaco: 12px; }
 }

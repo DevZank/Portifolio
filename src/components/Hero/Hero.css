@@ -194,3 +194,42 @@
     opacity: 0.45;
     cursor: not-allowed;
 }
+
+/* ===================== BOTÃO REDONDO DO GITHUB ===================== */
+/* Do lado do "Iniciar": mesmo fundo dos botões, em formato de círculo */
+.hero .hero__github {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #d9d9d917;
+    transition: background 0.3s ease, transform 0.3s ease;
+
+    img {
+        width: 30px;
+        height: 30px;
+        filter: invert(1);   /* o ícone é preto: deixa branco */
+        transition: filter 0.3s ease;
+    }
+
+    &:hover,
+    &:focus {
+        background: #fff;
+        transform: scale(1.05);
+
+        img { filter: none; } /* fundo branco: ícone volta a ser preto */
+    }
+}
+
+@media (max-width: 1024px) {
+    .hero .hero__github { width: 50px; height: 50px; }
+    .hero .hero__github img { width: 26px; height: 26px; }
+}
+
+@media (max-width: 768px) {
+    .hero .hero__github { width: 46px; height: 46px; }
+    .hero .hero__github img { width: 24px; height: 24px; }
+}

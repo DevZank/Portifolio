@@ -17,7 +17,7 @@ function Hero({ projeto }: HeroProps) {
         else window.location.href = projeto.site;
     }
 
-    // "Exibir detalhes da etapa" e "...": descem a página até os Detalhes
+    // "Exibir detalhes da etapa": desce a página até os Detalhes
     function irParaDetalhes(evento: { preventDefault: () => void }) {
         evento.preventDefault();
         const detalhes = document.getElementById("detalhes");
@@ -52,7 +52,20 @@ function Hero({ projeto }: HeroProps) {
                     >
                         Iniciar
                     </button>
-                    <button className="" data-linha={3} onClick={irParaDetalhes} title="Ver detalhes do projeto" aria-label="Ver detalhes do projeto">...</button>
+                    {/* Botão redondo do GitHub: só aparece se o projeto tiver o link */}
+                    {projeto.github && (
+                        <a
+                            className="hero__github"
+                            href={projeto.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            data-linha={3}
+                            title="Ver o código no GitHub (nova aba)"
+                            aria-label="Ver o código no GitHub"
+                        >
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" />
+                        </a>
+                    )}
                 </div>
             </div>
             <div className="hero__time">
